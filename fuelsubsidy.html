@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fuel Subsidy — Prototype</title>
+
+  <!-- LINK CSS FILE -->
+  <link rel="stylesheet" href="fuelsubsidy.css" />
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>🇲🇾 FUEL SUBSIDY</h1>
+      <p>Check your fuel eligibility here.</p>
+    </header>
+
+    <div class="card">
+
+      <!-- Tabs -->
+      <div class="tabs" id="tabs">
+        <button class="tab-btn active" data-tab="register">Register</button>
+        <button class="tab-btn" data-tab="eligibility">Check Eligibility</button>
+        <button class="tab-btn" data-tab="qr">My QR Code</button>
+        <button class="tab-btn" data-tab="buy">Buy Fuel</button>
+        <button class="tab-btn" data-tab="history">Transaction History</button>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="register" class="tab-panel">
+        <div class="two-col">
+          <div>
+            <label>Full Name</label>
+            <input id="reg_name" type="text" placeholder="e.g. Siti binti Ahmad" />
+
+            <label>MyKad Number</label>
+            <input id="reg_ic" type="text" placeholder="e.g. 900101081234" />
+
+            <label>Vehicle Model</label>
+            <input id="reg_vehicle" type="text" placeholder="e.g. Perodua Myvi" />
+
+            <button class="btn" id="btn_register">Register</button>
+          </div>
+
+          <div>
+            <label>Registration Result</label>
+            <div id="reg_output" class="output">No registration yet.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ELIGIBILITY -->
+      <div id="eligibility" class="tab-panel" style="display:none;">
+        <div class="row">
+          <div class="col">
+            <label>Enter MyKad</label>
+            <input id="check_ic" type="text" placeholder="Enter MyKad" />
+
+            <button class="btn" id="btn_check">Check Eligibility</button>
+          </div>
+
+          <div class="col">
+            <label>Result</label>
+            <div id="check_output" class="output">No check yet.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QR -->
+      <div id="qr" class="tab-panel" style="display:none;">
+        <div class="two-col">
+          <div>
+            <label>Enter MyKad</label>
+            <input id="qr_ic" type="text" placeholder="Enter MyKad" />
+            <button class="btn" id="btn_qr">Generate QR</button>
+          </div>
+
+          <div>
+            <label>Your QR</label>
+            <img id="qr_img" class="qr" src="" alt="QR code appears here" />
+            <div class="small">QR uses the MyKad value.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUY FUEL -->
+      <div id="buy" class="tab-panel" style="display:none;">
+        <div class="two-col">
+          <div>
+            <label>MyKad</label>
+            <input id="buy_ic" type="text" />
+
+            <label>Liters to purchase</label>
+            <input id="buy_liters" type="number" min="1" max="30" value="1" />
+
+            <button class="btn" id="btn_buy">Record Purchase</button>
+          </div>
+
+          <div>
+            <label>Purchase Result</label>
+            <div id="buy_output" class="output">No purchases yet.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HISTORY -->
+      <div id="history" class="tab-panel" style="display:none;">
+        <label>Enter MyKad</label>
+        <div class="row">
+          <input id="hist_ic" type="text" />
+          <button class="btn secondary" id="btn_hist">View History</button>
+        </div>
+
+        <div id="hist_output" class="output">No history yet.</div>
+      </div>
+
+    </div>
+
+    <footer>Fuel Eligibility Checker</footer>
+  </div>
+
+  <script src="fuelsubsidy.js"></script>
+</body>
+</html>
